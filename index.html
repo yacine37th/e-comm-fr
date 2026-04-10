@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-commerce Admin</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>E-commerce Admin Panel</h1>
+
+        <div id="messageBox" class="message hidden"></div>
+
+        <section class="card">
+            <h2>Categories</h2>
+
+            <form id="categoryForm">
+                <input type="hidden" id="categoryId" />
+                <div class="form-row">
+                    <input type="text" id="categoryName" placeholder="Category name" />
+                    <button type="submit">Save Category</button>
+                    <button type="button" id="cancelCategoryEdit">Cancel</button>
+                </div>
+            </form>
+
+            <button id="loadCategoriesBtn">Load Categories</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="categoriesTableBody"></tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Products</h2>
+
+            <form id="productForm">
+                <input type="hidden" id="productId" />
+
+                <div class="form-grid">
+                    <input type="text" id="productName" placeholder="Product name" />
+                    <input type="number" id="productPrice" placeholder="Price" step="0.01" />
+                    <input type="text" id="productDescription" placeholder="Description" />
+                    <select id="productCategoryId">
+                        <option value="">Select category</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <button type="submit">Save Product</button>
+                    <button type="button" id="cancelProductEdit">Cancel</button>
+                </div>
+            </form>
+
+            <div class="search-box">
+                <input type="text" id="searchProductName" placeholder="Search product by name" />
+                <button id="searchProductBtn">Search</button>
+            </div>
+
+            <div class="search-box">
+                <select id="filterCategoryId">
+                    <option value="">Select category to show products</option>
+                </select>
+                <button id="filterByCategoryBtn">Show By Category</button>
+            </div>
+
+            <div class="search-box">
+                <input type="number" id="greaterThanPrice" placeholder="Price greater than..." step="0.01" />
+                <button id="greaterThanBtn">Show Products</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTableBody"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
